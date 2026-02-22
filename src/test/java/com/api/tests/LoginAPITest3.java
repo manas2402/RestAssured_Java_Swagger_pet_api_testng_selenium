@@ -9,7 +9,7 @@ import com.api.models.request.LoginRequest;
 import com.api.models.response.LoginResponse;
 import io.restassured.response.Response;
 
-
+@Listeners(com.api.listeners.TestListener.class)
 public class LoginAPITest3 {
 	
 	

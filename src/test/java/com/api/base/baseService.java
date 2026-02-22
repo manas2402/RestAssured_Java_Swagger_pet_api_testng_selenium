@@ -3,10 +3,11 @@ package com.api.base;
 //import com.api.models.request.LoginRequest;
 
 import static io.restassured.RestAssured.*;
-
+import com.api.filters.*;
 import com.api.models.request.LoginRequest;
 import com.api.models.request.ProfileRequest;
 
+import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.specification.RequestSpecification;
@@ -19,6 +20,10 @@ public class baseService {
 //		// TODO Auto-generated method stub
 //
 //	}
+	
+	static {
+		RestAssured.filters(new LoggingFilter());
+	}
 	public baseService() {
 		requestSpecification = given().baseUri(BASE_URL);
 		
